@@ -1,0 +1,40 @@
+@model Fokontany[]
+@{
+    ViewData["Title"] = "Fokontany";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Fokontany</h2>
+    <a class="btn btn-success" href="/Fokontany/Ajouter"><i class="bi bi-plus"></i> Nouveau fokontany</a>
+</div>
+
+<form class="row g-2 mb-3" method="get">
+    <div class="col-auto"><input class="form-control" name="nom" placeholder="Nom" value="@ViewBag.Nom" /></div>
+    <div class="col-auto"><button class="btn btn-outline-secondary">Rechercher</button></div>
+</form>
+
+<table class="table table-striped bg-white">
+    <thead>
+        <tr><th>ID</th><th>Code</th><th>Nom</th><th>Chef fokontany</th><th></th></tr>
+    </thead>
+    <tbody>
+        @foreach (Fokontany f in Model)
+        {
+            <tr>
+                <td>@f.Id</td>
+                <td>@f.Code</td>
+                <td>@f.Nom</td>
+                <td>@f.Chef</td>
+                <td class="text-end">
+                    <a class="btn btn-sm btn-outline-primary" href="/Logement?idFokontany=@f.Id">Logements</a>
+                    <a class="btn btn-sm btn-outline-secondary" href="/Fokontany/Modifier/@f.Id">Modifier</a>
+                    <form method="post" action="/Fokontany/Supprimer/@f.Id" class="d-inline"
+                          onsubmit="return confirm('Supprimer ce fokontany ?');">
+                        <button class="btn btn-sm btn-outline-danger">Supprimer</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<p class="text-muted">@Model.Length fokontany</p>

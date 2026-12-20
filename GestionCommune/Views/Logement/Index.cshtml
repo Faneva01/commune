@@ -1,0 +1,47 @@
+@model LogementLib[]
+@{
+    ViewData["Title"] = "Logements";
+    Fokontany[] listeFokontany = ViewBag.ListeFokontany;
+    string idFokontanyChoisi = ViewBag.IdFokontany;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Logements</h2>
+    <a class="btn btn-success" href="/Logement/Ajouter"><i class="bi bi-plus"></i> Nouveau logement</a>
+</div>
+
+<form class="row g-2 mb-3" method="get">
+    <div class="col-auto"><input class="form-control" name="lot" placeholder="LOT" value="@ViewBag.Lot" /></div>
+    <div class="col-auto">
+        <select class="form-select" name="idFokontany">
+            <option value="">-- Tous les fokontany --</option>
+            @foreach (Fokontany f in listeFokontany)
+            {
+                <option value="@f.Id" selected="@(f.Id == idFokontanyChoisi)">@f.Nom</option>
+            }
+        </select>
+    </div>
+    <div class="col-auto"><button class="btn btn-outline-secondary">Rechercher</button></div>
+</form>
+
+<table class="table table-striped bg-white">
+    <thead>
+        <tr><th>LOT</th><th>Fokontany</th><th>Adresse</th><th>Habitants</th><th></th></tr>
+    </thead>
+    <tbody>
+        @foreach (LogementLib l in Model)
+        {
+            <tr>
+                <td><a href="/Logement/Fiche/@l.Id">@l.Lot</a></td>
+                <td>@l.NomFokontany</td>
+                <td>@l.Adresse</td>
+                <td>@l.NbHabitants</td>
+                <td class="text-end">
+                    <a class="btn btn-sm btn-outline-primary" href="/Logement/Fiche/@l.Id">Fiche</a>
+                    <a class="btn btn-sm btn-outline-secondary" href="/Logement/Modifier/@l.Id">Modifier</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<p class="text-muted">@Model.Length logement(s)</p>

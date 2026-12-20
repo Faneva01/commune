@@ -1,0 +1,209 @@
+GESTION DE COMMUNE:
+APJ + ORACLE
+
+Commune:
+    -> plusieurs quartier ( fokontany )
+        -> plusieurs logement ( Chaque logement a un LOT "LOT = Logement" )
+            -> il y a de habitants ( Ao anaty logement misy olona mipetraka)
+                    - Chaque personne doit avoir un logement 
+                        Raha tsy hoe mifindra monina ilay olona
+
+                    - Historiques gardés (Voatazona daholo ny Historique ana olona tsirairay): 
+                        + Daty nialana sy nidirana tamina logement
+
+FIDIRAMBOLAN'NY COMMUNE:
+        ACTES:
+            * Naissance (Bulletin de naissance , acte de naissance) 
+            * Deces (Olona maty)
+            * Residence (certificat)
+            * Teraka: Vaovao ho enregistré na 
+            * Mariazy
+            * Divorce
+            * Certification (Manamarina hoe conforme amle original: ampitovizina amle original ilay taratasy) 
+            * Legalisation (Signature: Hamarinina raha mitovy amin'ilay signature originale ilay ho atao legalisation)
+            * Fifindra monina: rattaché na amina logemment anakiray (INTER COMMUNE , INTER FOKONTANY)
+            * Fifindra-monina inter logement (Ra hifindra logement)
+            + Demande ana CIN
+            ... (Afaka manampy isika raha mbola mahita)
+
+        Mandoa vola daholo ny acte tsirairay
+        Demande ana acte ray tsy maintsy misy:
+            + Mpangataka 
+            + Misy angatahana
+            (Ex: Izaho manao demande ana acte de naissance an zandiko)
+
+        - Mila manana fiche ana olona:
+            - Adresse 
+            - Carte:
+                Localisation an'ilay logement
+            - Historique ana demande efa nataony
+            - Actif sa tsia ao amilay commune: (Daty nidirana tamin'ilay logement) 
+                Raha tsy actif dia  hatao eo ny date nialana
+        
+        Misy prix daholo ny actes rehetra rehetra
+
+        Vady sy zanaka ihany no gerer na ao
+
+        + Refa teraka dia manambara ao amin'ny commune: declaration par les parents ou temoin
+
+        + Refa mariage (Soratra izy eto fa tsy ilay any ampiangonana): 
+            Ray aminazy mivady tsy maintsy ao am commune (quartier et logement)
+                => Mila hatao saisie lay olona vaovao (vady) raha avy any ivelany
+                => Misy fifindra-monina auto any ambadika refa mampiditra anio olona io
+        
+        Tokony misy dashboard commune:
+            - Ohatrinona ny vola niditra par date pour le commune
+            - Par fokontany
+            - Par logement
+
+
+================================================================================
+VERSION FRANÇAISE (à relire et corriger)
+================================================================================
+
+GESTION DE COMMUNE :
+APJ + ORACLE
+
+Commune :
+    -> plusieurs quartiers (fokontany)
+        -> plusieurs logements (chaque logement a un LOT : « LOT = logement »)
+            -> des habitants (des personnes résident dans le logement)
+                    - Chaque personne doit avoir un logement,
+                        sauf si elle est en cours de déménagement
+
+                    - Historiques conservés (tout l'historique de chaque personne est gardé) :
+                        + Dates d'entrée et de sortie de chaque logement
+
+RECETTES DE LA COMMUNE :
+        ACTES :
+            * Naissance (bulletin de naissance, acte de naissance)
+            * Décès (personne décédée)
+            * Résidence (certificat de résidence)
+            * Naissance : enregistrement du nouveau-né
+            * Mariage
+            * Divorce
+            * Certification (attester qu'une copie est conforme à l'original : le document est comparé à l'original)
+            * Légalisation (signature : vérifier que la signature à légaliser est identique à la signature originale)
+            * Changement de résidence : rattachement à un autre logement (INTER-COMMUNE, INTER-FOKONTANY)
+            * Changement de résidence inter-logement (quand on change de logement)
+            + Demande de CIN
+            ... (on pourra en ajouter d'autres si besoin)
+
+        Chaque acte est payant
+        Une demande d'acte comporte obligatoirement :
+            + Un demandeur
+            + Un bénéficiaire (la personne concernée par la demande)
+            (Ex. : je fais une demande d'acte de naissance pour mon enfant)
+
+        - Il faut une fiche par personne :
+            - Adresse
+            - Carte :
+                Localisation du logement (Il y a une integration de carte en APJ)
+            - Historique des demandes déjà effectuées
+            - Actif ou non dans la commune : (date d'entrée dans le logement)
+                S'il n'est plus actif, on indique la date de sortie
+
+        Tous les actes ont un prix
+
+        Seuls le conjoint et les enfants sont gérés (liens de parenté)
+
+        + À la naissance, déclaration à la commune : par les parents ou par un témoin
+
+        + Pour le mariage (mariage civil enregistré ici, pas le mariage religieux) :
+            L'un des deux époux doit obligatoirement habiter dans la commune (quartier et logement)
+                => Il faut saisir la nouvelle personne (le conjoint) si elle vient de l'extérieur
+                => Un changement de résidence est fait automatiquement en arrière-plan quand on fait entrer cette personne
+
+        Il faut un tableau de bord de la commune :
+            - Montant des recettes encaissées par date pour la commune
+            - Par fokontany
+            - Par logement
+
+================================================================================
+FONCTIONNALITÉS GÉRÉES PAR APJ (APJ.NET, dossier ApjDotnet)
+================================================================================
+
+Données (utilisées par GestionCommune) :
+    - Correspondance classe <-> table (ClassMAPTable) : une propriété = une colonne
+    - Identifiants automatiques avec préfixe + séquence (ConstruirePK : FKT000001, PRS000001...)
+    - Insertion, modification, suppression générées (CreateObject, UpdateObject, DeleteObject)
+    - Contrôles avant enregistrement (Controler, ControlerUpdate)
+    - Recherche "par l'exemple" + intervalles de dates + SQL libre (CGenUtil.Rechercher)
+    - Pagination et sommes (CGenUtil.RechercherPage)
+    - États d'un objet : 1 créé, 11 validé (visé), 0 annulé, 9 clôturé (ClassEtat)
+    - Historique de toutes les actions dans la table HISTORIQUE ("Insertion par X"...)
+    - Transactions : une connexion = une transaction, passée à toutes les méthodes
+
+Utilisateurs (utilisés par GestionCommune) :
+    - Connexion et utilisateur en session (UserEJB, SessionApj)
+    - Droits selon le rang du rôle (ex. rang < 1 : création refusée)
+
+Affichage (disponible dans APJ.NET, pas encore utilisé par GestionCommune) :
+    - Tableau HTML d'une liste d'objets + export PDF / CSV / XML (TableauRecherche)
+    - Auto-complétion et listes déroulantes (/autocomplete, /Deroulante)
+    - Téléchargement de fichiers (/download), envoi de fichiers (PageUpload)
+    - Menu construit depuis la base (MenuDynamique)
+    - États imprimables / rapports (reporting, UtilitaireImpression)
+    - Import Excel (importUtils), génération de QR code (qrcode)
+    - Notifications, messages, configuration, journal (log)
+
+Affichage NON disponible (se trouve dans apj-core, que nous n'avons pas) :
+    - Génération automatique des pages : formulaire d'ajout (PageInsert),
+      de modification (PageUpdate), de recherche (PageRecherche), fiche (PageConsulte)
+    => Pour l'instant, les pages de GestionCommune sont écrites à la main (vues Razor)
+    => À faire : porter apj-core (si on a le .jar) ou écrire un équivalent
+
+Carte :
+    - Intégration Leaflet faite dans GestionCommune, désactivée pour l'instant
+      (appsettings.json : "Carte": { "Active": false })
+
+
+================================================================================
+ACCÈS À LA CONSOLE DE LA BASE (SQL*Plus)
+================================================================================
+
+La base Oracle 11g tourne dans le conteneur Docker "oracle" (SID EE, port 1521).
+sqlplus n'est pas installé sur la machine : on l'utilise DANS le conteneur.
+
+0. Démarrer le conteneur si besoin (lancer.sh le fait aussi) :
+    docker start oracle
+
+1. Console avec l'utilisateur de l'application (tables de la commune) :
+    docker exec -it oracle bash -c "su oracle -c 'export NLS_LANG=AMERICAN_AMERICA.AL32UTF8; sqlplus commune/commune'"
+
+2. Console administrateur (créer / supprimer des utilisateurs...) :
+    docker exec -it oracle bash -c "su oracle -c 'export NLS_LANG=AMERICAN_AMERICA.AL32UTF8; sqlplus / as sysdba'"
+
+   (NLS_LANG sert à afficher correctement les accents : é, è, à...)
+
+Dans SQL*Plus :
+    SET LINESIZE 200            -- lignes plus larges
+    SET PAGESIZE 100            -- moins de répétitions d'en-têtes
+    COL nom FORMAT A20          -- largeur d'une colonne texte
+    SELECT table_name FROM user_tables;     -- liste des tables
+    DESC personne                           -- structure d'une table
+    SELECT * FROM personne_lib;
+    COMMIT;                     -- obligatoire après INSERT / UPDATE / DELETE
+    EXIT                        -- quitter
+
+Exécuter un fichier .sql de la machine (sans entrer dans la console) :
+    docker exec -i oracle bash -c "su oracle -c 'export NLS_LANG=AMERICAN_AMERICA.AL32UTF8; sqlplus -s commune/commune'" < GestionCommune/sql/fichier.sql
+
+Avec un outil graphique (SQL Developer, DBeaver...) :
+    Hôte : localhost   Port : 1521   SID : EE
+    Utilisateur : commune   Mot de passe : commune
+
+Remettre la base de test à zéro :
+    cd GestionCommune && ./lancer.sh --reset
+
+Page d'insertion Residence:
+- Si on choisi une nouvelle logement pour une personne. Alors la personne aura une nouvelle residence et la transaction complete automatiquement la date fain dans son ancien residence si c'est pas geré
+
+
+SUITE:
+
+- Mamorona moteur mamadika anreny affichage rehetra reny ho lasa 
+ Angular typescript (Mamboatra class ohatra tode amboarinle angular affichage)
+- Hatao mandeha daholo ny am commune + vente et achats
+- Web service ny accès am données
+- Backend APJ ou Dotnet

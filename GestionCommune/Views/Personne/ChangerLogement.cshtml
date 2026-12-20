@@ -1,0 +1,59 @@
+@model PersonneLib
+@{
+    ViewData["Title"] = "Changer de logement";
+    LogementLib[] listeLogement = ViewBag.ListeLogement;
+}
+
+<h2>@(Model.EstActif() ? "Déménagement" : "Réinstallation dans la commune") : @Model.Nom @Model.Prenom</h2>
+
+@if (Model.EstActif())
+{
+    <p>Logement actuel : <b>@Model.Lot</b> (@Model.NomFokontany), depuis le @Utilitaire.FormatterDaty(Model.DateEntree).</p>
+}
+else
+{
+    <p>Cette personne n'habite plus dans la commune.</p>
+}
+
+<form method="post" action="/Personne/ChangerLogement/@Model.Id" class="card card-body bg-white" style="max-width: 600px">
+    <div class="mb-3">
+        <label class="form-label">Nouveau logement</label>
+        <select class="form-select" name="idLogement">
+            @if (Model.EstActif())
+            {
+                <option value="">-- Quitte la commune (inter-commune) --</option>
+            }
+            else
+            {
+                <option value="">-- Choisir --</option>
+            }
+            @foreach (LogementLib l in listeLogement)
+            {
+                if (l.Id != Model.IdLogement)
+                {
+                    <option value="@l.Id">@l.Lot (@l.NomFokontany)</option>
+                }
+            }
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Date *</label>
+        <input class="form-control" type="date" name="date" value="@ViewBag.Date" required />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Motif</label>
+        <input class="form-control" name="motif" placeholder="Déménagement, mariage, retour…" />
+    </div>
+    <div class="form-check mb-3">
+        <input class="form-check-input" type="checkbox" name="creerActe" value="true" id="creerActe" checked />
+        <label class="form-check-label" for="creerActe">
+            Enregistrer l'acte de changement de résidence (payant)
+        </label>
+        <div class="form-text">Même fokontany : changement inter-logement. Autre fokontany, arrivée ou départ : changement de résidence.
+            Décochez seulement pour corriger une erreur de saisie.</div>
+    </div>
+    <div>
+        <button class="btn btn-primary">Valider</button>
+        <a class="btn btn-link" href="/Personne/Fiche/@Model.Id">Annuler</a>
+    </div>
+</form>

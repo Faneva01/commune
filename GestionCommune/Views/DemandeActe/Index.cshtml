@@ -1,0 +1,65 @@
+@model DemandeActeLib[]
+@{
+    ViewData["Title"] = "Demandes d'actes";
+    TypeActe[] listeTypeActe = ViewBag.ListeTypeActe;
+    string etat = ViewBag.Etat;
+    double totalAPayer = 0;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Demandes d'actes</h2>
+    <a class="btn btn-success" href="/DemandeActe/Ajouter"><i class="bi bi-plus"></i> Nouvelle demande</a>
+</div>
+
+<form class="row g-2 mb-3" method="get">
+    <div class="col-md-3">
+        <select class="form-select" name="idTypeActe">
+            <option value="">-- Tous les actes --</option>
+            @foreach (TypeActe t in listeTypeActe)
+            {
+                <option value="@t.Id" selected="@(t.Id == ViewBag.IdTypeActe)">@t.Libelle</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-2">
+        <select class="form-select" name="etat">
+            <option value="">-- Tous les états --</option>
+            <option value="1" selected="@(etat == "1")">À payer</option>
+            <option value="11" selected="@(etat == "11")">Payées</option>
+            <option value="0" selected="@(etat == "0")">Annulées</option>
+        </select>
+    </div>
+    <div class="col-md-2"><input class="form-control" name="nom" placeholder="Nom" value="@ViewBag.Nom" /></div>
+    <div class="col-md-2"><input class="form-control" type="date" name="dateDebut" value="@ViewBag.DateDebut" title="Du" /></div>
+    <div class="col-md-2"><input class="form-control" type="date" name="dateFin" value="@ViewBag.DateFin" title="Au" /></div>
+    <div class="col-md-1"><button class="btn btn-outline-secondary w-100">OK</button></div>
+</form>
+
+<table class="table table-striped bg-white">
+    <thead>
+        <tr>
+            <th>N°</th><th>Date</th><th>Acte</th><th>Demandeur</th><th>Bénéficiaire</th>
+            <th>Fokontany</th><th class="text-end">Montant</th><th>État</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (DemandeActeLib d in Model)
+        {
+            if (d.EstAPayer())
+            {
+                totalAPayer = totalAPayer + d.Montant;
+            }
+            <tr>
+                <td><a href="/DemandeActe/Fiche/@d.Id">@d.Id</a></td>
+                <td>@Utilitaire.FormatterDaty(d.DateDemande)</td>
+                <td>@d.LibelleActe</td>
+                <td><a href="/Personne/Fiche/@d.IdDemandeur">@d.NomDemandeur</a></td>
+                <td><a href="/Personne/Fiche/@d.IdBeneficiaire">@d.NomBeneficiaire</a></td>
+                <td>@(d.NomFokontany == null ? "Hors commune" : d.NomFokontany)</td>
+                <td class="text-end">@Utilitaire.FormaterSansVirgule(d.Montant)</td>
+                <td><partial name="_BadgeEtat" model="d" /></td>
+            </tr>
+        }
+    </tbody>
+</table>
+<p class="text-muted">@Model.Length demandes — reste à encaisser : @Utilitaire.FormaterSansVirgule(totalAPayer) Ar</p>

@@ -1,0 +1,75 @@
+@model LogementLib
+@{
+    ViewData["Title"] = "Logement " + Model.Lot;
+    ResidenceLib[] habitants = ViewBag.Habitants;
+    bool carteActive = Configuration.GetValue<bool>("Carte:Active");   // appsettings.json
+}
+
+@section Styles {
+    @if (carteActive)
+    {
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    }
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Logement @Model.Lot</h2>
+    <a class="btn btn-outline-secondary" href="/Logement/Modifier/@Model.Id">Modifier</a>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-5">
+        <div class="card card-body bg-white">
+            <table class="table table-sm mb-0">
+                <tr><th>ID</th><td>@Model.Id</td></tr>
+                <tr><th>LOT</th><td>@Model.Lot</td></tr>
+                <tr><th>Fokontany</th><td>@Model.NomFokontany</td></tr>
+                <tr><th>Adresse</th><td>@Model.Adresse</td></tr>
+                <tr><th>Habitants</th><td>@Model.NbHabitants</td></tr>
+            </table>
+        </div>
+    </div>
+    @if (carteActive)
+    {
+    <div class="col-md-7">
+        @if (Model.AUneLocalisation())
+        {
+            <div id="carte" class="carte"></div>
+        }
+        else
+        {
+            <div class="alert alert-secondary">Ce logement n'a pas encore de position sur la carte.</div>
+        }
+    </div>
+    }
+</div>
+
+<h4 class="mt-4">Habitants actuels</h4>
+<table class="table table-striped bg-white">
+    <thead><tr><th>Nom</th><th>Prénom</th><th>Depuis le</th><th>Motif</th></tr></thead>
+    <tbody>
+        @foreach (ResidenceLib r in habitants)
+        {
+            <tr>
+                <td><a href="/Personne/Fiche/@r.IdPersonne">@r.Nom</a></td>
+                <td>@r.Prenom</td>
+                <td>@Utilitaire.FormatterDaty(r.DateEntree)</td>
+                <td>@r.Motif</td>
+            </tr>
+        }
+    </tbody>
+</table>
+<a class="btn btn-success" href="/Personne/Ajouter"><i class="bi bi-plus"></i> Ajouter un habitant</a>
+
+@section Scripts {
+    @if (carteActive && Model.AUneLocalisation())
+    {
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+        <script>
+            var position = [@Model.Latitude, @Model.Longitude];
+            var carte = L.map("carte").setView(position, 17);
+            L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "© OpenStreetMap" }).addTo(carte);
+            L.marker(position).addTo(carte).bindPopup("@Model.Lot").openPopup();
+        </script>
+    }
+}

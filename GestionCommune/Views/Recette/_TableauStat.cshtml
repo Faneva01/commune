@@ -1,0 +1,34 @@
+@model StatRecette[]
+@* Un tableau de statistique : libellé / nombre de paiements / montant, avec une barre de proportion *@
+@{
+    double maximum = 0;
+    foreach (StatRecette s in Model)
+    {
+        if (s.Montant > maximum)
+        {
+            maximum = s.Montant;
+        }
+    }
+}
+@if (Model.Length == 0)
+{
+    <p class="text-muted mb-0">Aucune recette sur la période.</p>
+}
+else
+{
+    <table class="table table-sm mb-0">
+        <thead><tr><th></th><th class="text-end">Nb</th><th class="text-end">Montant (Ar)</th><th style="width: 30%"></th></tr></thead>
+        <tbody>
+            @foreach (StatRecette s in Model)
+            {
+                int pourcent = (int)(s.Montant * 100 / maximum);
+                <tr>
+                    <td>@s.Libelle</td>
+                    <td class="text-end">@s.Nombre</td>
+                    <td class="text-end">@Utilitaire.FormaterSansVirgule(s.Montant)</td>
+                    <td><div class="bg-success rounded" style="height: 10px; width: @(pourcent)%"></div></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

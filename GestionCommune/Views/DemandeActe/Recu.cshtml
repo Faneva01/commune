@@ -1,0 +1,41 @@
+@model DemandeActeLib
+@{
+    ViewData["Title"] = "Reçu " + Model.IdPaiement;
+}
+
+@section Styles {
+    <style>
+        /* à l'impression on ne garde que le reçu */
+        @@media print {
+            nav, .no-print, .alert { display: none !important; }
+            body { background: white; }
+        }
+    </style>
+}
+
+<div class="no-print mb-3">
+    <button class="btn btn-primary" onclick="window.print()"><i class="bi bi-printer"></i> Imprimer</button>
+    <a class="btn btn-link" href="/DemandeActe/Fiche/@Model.Id">← Retour à la demande</a>
+</div>
+
+<div class="card card-body bg-white mx-auto" style="max-width: 650px">
+    <div class="text-center mb-3">
+        <h4 class="mb-0">COMMUNE</h4>
+        <h5>REÇU DE PAIEMENT N° @Model.IdPaiement</h5>
+    </div>
+    <table class="table table-sm">
+        <tr><th>Date de paiement</th><td>@Utilitaire.FormatterDaty(Model.DatePaiement)</td></tr>
+        <tr><th>Demande</th><td>@Model.Id du @Utilitaire.FormatterDaty(Model.DateDemande)</td></tr>
+        <tr><th>Acte</th><td>@Model.LibelleActe</td></tr>
+        <tr><th>Payé par</th><td>@Model.NomDemandeur</td></tr>
+        <tr><th>Bénéficiaire</th><td>@Model.NomBeneficiaire</td></tr>
+        <tr><th>Mode de paiement</th><td>@Model.ModePaiement</td></tr>
+        <tr><th>Montant</th><td class="fw-bold fs-5">@Utilitaire.FormaterSansVirgule(Model.Montant) Ar</td></tr>
+    </table>
+    <p>Arrêté le présent reçu à la somme de : <em>@ViewBag.MontantLettre ariary</em>.</p>
+    <div class="d-flex justify-content-between mt-4">
+        <span>Le contribuable</span>
+        <span>Le régisseur</span>
+    </div>
+    <div style="height: 60px"></div>
+</div>

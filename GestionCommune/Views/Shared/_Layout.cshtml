@@ -1,0 +1,52 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Gestion de commune</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+    @RenderSection("Styles", required: false)
+</head>
+<body>
+    @if (ViewBag.NomUtilisateur != null)
+    {
+        <nav class="navbar navbar-expand-lg navbar-dark bg-success mb-4">
+            <div class="container">
+                <a class="navbar-brand" href="/"><i class="bi bi-building"></i> Commune</a>
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="/Fokontany">Fokontany</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/Logement">Logements</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/Personne">Habitants</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/EtatCivil">État civil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/DemandeActe">Actes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/Recette">Recettes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/TypeActe">Tarifs</a></li>
+                </ul>
+                <span class="navbar-text me-3"><i class="bi bi-person-circle"></i> @ViewBag.NomUtilisateur</span>
+                <a class="btn btn-outline-light btn-sm" href="/Login/Deconnexion">Déconnexion</a>
+            </div>
+        </nav>
+    }
+
+    <main class="container">
+        @if (TempData["Succes"] != null)
+        {
+            <div class="alert alert-success">@TempData["Succes"]</div>
+        }
+        @if (TempData["Erreur"] != null)
+        {
+            <div class="alert alert-danger">@TempData["Erreur"]</div>
+        }
+        @if (ViewBag.Erreur != null)
+        {
+            <div class="alert alert-danger">@ViewBag.Erreur</div>
+        }
+        @RenderBody()
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

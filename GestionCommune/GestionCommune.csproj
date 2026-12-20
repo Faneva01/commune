@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\ApjDotnet\src\Apj.Core\Apj.Core.csproj" />
+    <ProjectReference Include="..\ApjDotnet\src\Apj.Core2\Apj.Core2.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Update="apj.properties" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,19 @@
+# Copier en "apj.properties" à côté de l'exécutable (ou définir APJ_PROPERTIES=/chemin/apj.properties).
+# Ne versionnez jamais un apj.properties contenant de vrais identifiants.
+
+# --- Connexion Oracle : même clés que l'APJ Java (l'URL JDBC est convertie automatiquement)
+apj.connection.driver=oracle
+apj.connection.url=jdbc:oracle:thin:@//localhost:1521/XEPDB1
+apj.connection.user=APJ
+apj.connection.password=CHANGER_MOI
+
+# --- ou directement une chaîne ADO.NET (prioritaire si présente)
+# apj.connection.string=Data Source=//localhost:1521/XEPDB1;User Id=APJ;Password=CHANGER_MOI;
+
+# --- Dossiers « CDN » utilisés par le reporting et les QR codes (CynthiaConf)
+cdnPDF=/var/apj/pdf/
+cdnQrCode=/var/apj/qrcode/
+cdnDN=/var/apj/dn/
+cdnPaie=/var/apj/paie/
+cdnRecette=/var/apj/recette/
+cdnTresorerie=/var/apj/tresorerie/

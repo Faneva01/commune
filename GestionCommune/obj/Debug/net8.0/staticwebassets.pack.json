@@ -1,0 +1,25 @@
+{
+  "Files": [
+    {
+      "Id": "/home/faneva/L3/S5/ARCHI_LOGICIEL/Code_Dotnet/commune/GestionCommune/wwwroot/css/site.css",
+      "PackagePath": "staticwebassets/css/site.css"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.GestionCommune.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.build.GestionCommune.props",
+      "PackagePath": "build\\GestionCommune.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.buildMultiTargeting.GestionCommune.props",
+      "PackagePath": "buildMultiTargeting\\GestionCommune.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.buildTransitive.GestionCommune.props",
+      "PackagePath": "buildTransitive\\GestionCommune.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

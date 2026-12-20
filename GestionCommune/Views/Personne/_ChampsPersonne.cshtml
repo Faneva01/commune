@@ -1,0 +1,38 @@
+@model Personne
+@* Champs communs aux formulaires d'ajout et de modification *@
+<input type="hidden" name="Id" value="@Model.Id" />
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label class="form-label">Nom *</label>
+        <input class="form-control" name="Nom" value="@Model.Nom" required />
+    </div>
+    <div class="col-md-6 mb-3">
+        <label class="form-label">Prénom</label>
+        <input class="form-control" name="Prenom" value="@Model.Prenom" />
+    </div>
+    <div class="col-md-4 mb-3">
+        <label class="form-label">Sexe *</label>
+        <select class="form-select" name="Sexe" required>
+            <option value="">--</option>
+            <option value="M" selected="@(Model.Sexe == "M")">Masculin</option>
+            <option value="F" selected="@(Model.Sexe == "F")">Féminin</option>
+        </select>
+    </div>
+    <div class="col-md-4 mb-3">
+        <label class="form-label">Date de naissance</label>
+        <input class="form-control" type="date" name="DateNaissance"
+               value="@(Model.DateNaissance == null ? "" : Model.DateNaissance.Value.ToString("yyyy-MM-dd"))" />
+    </div>
+    <div class="col-md-4 mb-3">
+        <label class="form-label">Lieu de naissance</label>
+        <input class="form-control" name="LieuNaissance" value="@Model.LieuNaissance" />
+    </div>
+    <div class="col-md-6 mb-3">
+        <label class="form-label">N° CIN</label>
+        <input class="form-control" name="Cin" value="@Model.Cin" />
+    </div>
+    <div class="col-md-6 mb-3">
+        <label class="form-label">Téléphone</label>
+        <input class="form-control" name="Telephone" value="@Model.Telephone" />
+    </div>
+</div>

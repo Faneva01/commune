@@ -1,0 +1,80 @@
+@model DemandeActeLib
+@{
+    ViewData["Title"] = "Demande " + Model.Id;
+    string[] modes = ViewBag.ModesPaiement;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Demande @Model.Id <partial name="_BadgeEtat" model="Model" /></h2>
+    <div>
+        @if (Model.EstPayee())
+        {
+            <a class="btn btn-primary" href="/DemandeActe/Recu/@Model.Id"><i class="bi bi-printer"></i> Reçu</a>
+        }
+        @if (Model.EstAPayer())
+        {
+            <form method="post" action="/DemandeActe/Annuler/@Model.Id" class="d-inline"
+                  onsubmit="return confirm('Annuler cette demande ?');">
+                <button class="btn btn-outline-danger">Annuler la demande</button>
+            </form>
+        }
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-7">
+        <div class="card card-body bg-white">
+            <table class="table table-sm mb-0">
+                <tr><th>Acte</th><td>@Model.LibelleActe (@Model.CodeActe)</td></tr>
+                <tr><th>Date de demande</th><td>@Utilitaire.FormatterDaty(Model.DateDemande)</td></tr>
+                <tr><th>Demandeur</th><td><a href="/Personne/Fiche/@Model.IdDemandeur">@Model.NomDemandeur</a></td></tr>
+                <tr><th>Bénéficiaire</th><td><a href="/Personne/Fiche/@Model.IdBeneficiaire">@Model.NomBeneficiaire</a></td></tr>
+                <tr>
+                    <th>Logement</th>
+                    <td>
+                        @if (Model.IdLogement != null)
+                        {
+                            <a href="/Logement/Fiche/@Model.IdLogement">@Model.Lot</a> @(" — " + Model.NomFokontany)
+                        }
+                        else
+                        {
+                            <span class="text-muted">Hors commune</span>
+                        }
+                    </td>
+                </tr>
+                <tr><th>Montant</th><td class="fw-bold">@Utilitaire.FormaterSansVirgule(Model.Montant) Ar</td></tr>
+                <tr><th>Remarque</th><td>@Model.Remarque</td></tr>
+                @if (Model.EstPayee())
+                {
+                    <tr><th>Reçu n°</th><td>@Model.IdPaiement</td></tr>
+                    <tr><th>Payée le</th><td>@Utilitaire.FormatterDaty(Model.DatePaiement) (@Model.ModePaiement)</td></tr>
+                }
+            </table>
+        </div>
+    </div>
+
+    @if (Model.EstAPayer())
+    {
+        <div class="col-md-5">
+            <form method="post" action="/DemandeActe/Payer/@Model.Id" class="card card-body bg-white border-success">
+                <h5 class="text-success">Encaisser @Utilitaire.FormaterSansVirgule(Model.Montant) Ar</h5>
+                <div class="mb-3">
+                    <label class="form-label">Date de paiement</label>
+                    <input class="form-control" type="date" name="datePaiement" value="@ViewBag.Date" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Mode de paiement</label>
+                    <select class="form-select" name="modePaiement">
+                        @foreach (string mode in modes)
+                        {
+                            <option value="@mode">@mode</option>
+                        }
+                    </select>
+                </div>
+                <button class="btn btn-success"><i class="bi bi-cash"></i> Enregistrer le paiement</button>
+            </form>
+        </div>
+    }
+</div>
+
+<a class="btn btn-link mt-3" href="/DemandeActe">← Retour à la liste</a>

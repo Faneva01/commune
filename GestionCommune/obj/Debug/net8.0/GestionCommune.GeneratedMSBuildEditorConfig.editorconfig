@@ -1,0 +1,139 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = GestionCommune
+build_property.RootNamespace = GestionCommune
+build_property.ProjectDir = /home/faneva/L3/S5/ARCHI_LOGICIEL/Code_Dotnet/commune/GestionCommune/
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = /home/faneva/L3/S5/ARCHI_LOGICIEL/Code_Dotnet/commune/GestionCommune
+build_property._RazorSourceGeneratorDebug = 
+
+[/home/faneva/L3/S5/ARCHI_LOGICIEL/Code_Dotnet/commune/GestionCommune/Views/Accueil/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWNjdWVpbC9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/faneva/L3/S5/ARCHI_LOGICIEL/Code_Dotnet/commune/GestionCommune/Views/DemandeActe/Ajouter.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRGVtYW5kZUFjdGUvQWpvdXRlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/faneva/L3/S5/ARCHI_LOGICIEL/Code_Dotnet/commune/GestionCommune/Views/DemandeActe/Fiche.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRGVtYW5kZUFjdGUvRmljaGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/faneva/L3/S5/ARCHI_LOGICIEL/Code_Dotnet/commune/GestionCommune/Views/DemandeActe/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRGVtYW5kZUFjdGUvSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/faneva/L3/S5/ARCHI_LOGICIEL/Code_Dotnet/commune/GestionCommune/Views/DemandeActe/Recu.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRGVtYW5kZUFjdGUvUmVjdS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/faneva/L3/S5/ARCHI_LOGICIEL/Code_Dotnet/commune/GestionCommune/Views/EtatCivil/Deces.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRXRhdENpdmlsL0RlY2VzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/faneva/L3/S5/ARCHI_LOGICIEL/Code_Dotnet/commune/GestionCommune/Views/EtatCivil/Divorce.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRXRhdENpdmlsL0Rpdm9yY2UuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/faneva/L3/S5/ARCHI_LOGICIEL/Code_Dotnet/commune/GestionCommune/Views/EtatCivil/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRXRhdENpdmlsL0luZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/faneva/L3/S5/ARCHI_LOGICIEL/Code_Dotnet/commune/GestionCommune/Views/EtatCivil/Mariage.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRXRhdENpdmlsL01hcmlhZ2UuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/faneva/L3/S5/ARCHI_LOGICIEL/Code_Dotnet/commune/GestionCommune/Views/EtatCivil/Naissance.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRXRhdENpdmlsL05haXNzYW5jZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/faneva/L3/S5/ARCHI_LOGICIEL/Code_Dotnet/commune/GestionCommune/Views/Fokontany/Formulaire.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRm9rb250YW55L0Zvcm11bGFpcmUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/faneva/L3/S5/ARCHI_LOGICIEL/Code_Dotnet/commune/GestionCommune/Views/Fokontany/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRm9rb250YW55L0luZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/faneva/L3/S5/ARCHI_LOGICIEL/Code_Dotnet/commune/GestionCommune/Views/Logement/Fiche.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTG9nZW1lbnQvRmljaGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/faneva/L3/S5/ARCHI_LOGICIEL/Code_Dotnet/commune/GestionCommune/Views/Logement/Formulaire.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTG9nZW1lbnQvRm9ybXVsYWlyZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/faneva/L3/S5/ARCHI_LOGICIEL/Code_Dotnet/commune/GestionCommune/Views/Logement/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTG9nZW1lbnQvSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/faneva/L3/S5/ARCHI_LOGICIEL/Code_Dotnet/commune/GestionCommune/Views/Login/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTG9naW4vSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/faneva/L3/S5/ARCHI_LOGICIEL/Code_Dotnet/commune/GestionCommune/Views/Personne/Ajouter.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUGVyc29ubmUvQWpvdXRlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/faneva/L3/S5/ARCHI_LOGICIEL/Code_Dotnet/commune/GestionCommune/Views/Personne/ChangerLogement.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUGVyc29ubmUvQ2hhbmdlckxvZ2VtZW50LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/faneva/L3/S5/ARCHI_LOGICIEL/Code_Dotnet/commune/GestionCommune/Views/Personne/Fiche.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUGVyc29ubmUvRmljaGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/faneva/L3/S5/ARCHI_LOGICIEL/Code_Dotnet/commune/GestionCommune/Views/Personne/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUGVyc29ubmUvSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/faneva/L3/S5/ARCHI_LOGICIEL/Code_Dotnet/commune/GestionCommune/Views/Personne/Modifier.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUGVyc29ubmUvTW9kaWZpZXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/faneva/L3/S5/ARCHI_LOGICIEL/Code_Dotnet/commune/GestionCommune/Views/Personne/_ChampsPersonne.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUGVyc29ubmUvX0NoYW1wc1BlcnNvbm5lLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/faneva/L3/S5/ARCHI_LOGICIEL/Code_Dotnet/commune/GestionCommune/Views/Recette/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUmVjZXR0ZS9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/faneva/L3/S5/ARCHI_LOGICIEL/Code_Dotnet/commune/GestionCommune/Views/Recette/_TableauStat.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUmVjZXR0ZS9fVGFibGVhdVN0YXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/faneva/L3/S5/ARCHI_LOGICIEL/Code_Dotnet/commune/GestionCommune/Views/Shared/_BadgeEtat.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL19CYWRnZUV0YXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/faneva/L3/S5/ARCHI_LOGICIEL/Code_Dotnet/commune/GestionCommune/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL19MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/faneva/L3/S5/ARCHI_LOGICIEL/Code_Dotnet/commune/GestionCommune/Views/TypeActe/Formulaire.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvVHlwZUFjdGUvRm9ybXVsYWlyZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/faneva/L3/S5/ARCHI_LOGICIEL/Code_Dotnet/commune/GestionCommune/Views/TypeActe/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvVHlwZUFjdGUvSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/faneva/L3/S5/ARCHI_LOGICIEL/Code_Dotnet/commune/GestionCommune/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/faneva/L3/S5/ARCHI_LOGICIEL/Code_Dotnet/commune/GestionCommune/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 

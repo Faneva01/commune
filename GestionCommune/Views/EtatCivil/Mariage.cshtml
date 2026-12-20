@@ -1,0 +1,98 @@
+@model Personne
+@{
+    ViewData["Title"] = "Mariage civil";
+    PersonneLib[] vivantes = ViewBag.Vivantes;
+    PersonneLib[] habitants = ViewBag.Habitants;
+    string idEpoux1 = ViewBag.IdEpoux1;
+    string idEpoux2 = ViewBag.IdEpoux2;
+    string idDemandeur = ViewBag.IdDemandeur;
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<form method="post" action="/EtatCivil/Mariage" class="card card-body bg-white mt-3" style="max-width: 800px">
+    <div class="mb-3">
+        <label class="form-label">Époux habitant la commune *</label>
+        <select class="form-select" name="idEpoux1" required>
+            <option value="">-- Choisir --</option>
+            @foreach (PersonneLib p in habitants)
+            {
+                <option value="@p.Id" selected="@(p.Id == idEpoux1)">@p.Nom @p.Prenom (@p.Sexe) - @p.Lot, @p.NomFokontany</option>
+            }
+        </select>
+        <div class="form-text">Son logement devient celui du couple.</div>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Conjoint déjà enregistré</label>
+        <select class="form-select" name="idEpoux2">
+            <option value="">-- Personne venant de l'extérieur : saisir ci-dessous --</option>
+            @foreach (PersonneLib p in vivantes)
+            {
+                <option value="@p.Id" selected="@(p.Id == idEpoux2)">@p.Nom @p.Prenom (@p.Sexe) @(p.EstActif() ? "- " + p.Lot : "- hors commune")</option>
+            }
+        </select>
+    </div>
+
+    <details class="mb-3" open="@(idEpoux2 == null || idEpoux2 == "")">
+        <summary class="mb-2">Nouveau conjoint (venant de l'extérieur)</summary>
+        @* mêmes champs que la fiche personne, préfixés "Nouveau." *@
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Nom</label>
+                <input class="form-control" name="Nouveau.Nom" value="@Model.Nom" />
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Prénom</label>
+                <input class="form-control" name="Nouveau.Prenom" value="@Model.Prenom" />
+            </div>
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Sexe</label>
+                <select class="form-select" name="Nouveau.Sexe">
+                    <option value="">--</option>
+                    <option value="M" selected="@(Model.Sexe == "M")">Masculin</option>
+                    <option value="F" selected="@(Model.Sexe == "F")">Féminin</option>
+                </select>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Date de naissance</label>
+                <input class="form-control" type="date" name="Nouveau.DateNaissance"
+                       value="@(Model.DateNaissance == null ? "" : Model.DateNaissance.Value.ToString("yyyy-MM-dd"))" />
+            </div>
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Lieu de naissance</label>
+                <input class="form-control" name="Nouveau.LieuNaissance" value="@Model.LieuNaissance" />
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label">N° CIN</label>
+                <input class="form-control" name="Nouveau.Cin" value="@Model.Cin" />
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Téléphone</label>
+                <input class="form-control" name="Nouveau.Telephone" value="@Model.Telephone" />
+            </div>
+        </div>
+    </details>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Date du mariage *</label>
+            <input class="form-control" type="date" name="dateMariage" value="@ViewBag.DateMariage" required />
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Demandeur</label>
+            <select class="form-select" name="idDemandeur">
+                <option value="">-- L'époux habitant la commune --</option>
+                @foreach (PersonneLib p in vivantes)
+                {
+                    <option value="@p.Id" selected="@(p.Id == idDemandeur)">@p.Nom @p.Prenom (@p.Id)</option>
+                }
+            </select>
+        </div>
+    </div>
+    <p class="text-muted small">Conséquence : le conjoint emménage automatiquement dans le logement du couple à la date du mariage.</p>
+    <div>
+        <button class="btn btn-success">Enregistrer le mariage</button>
+        <a class="btn btn-link" href="/EtatCivil">Annuler</a>
+    </div>
+</form>

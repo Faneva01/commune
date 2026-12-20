@@ -1,0 +1,14 @@
+@model Personne
+@{
+    ViewData["Title"] = "Modifier " + Model.Nom;
+}
+
+<h2>Modifier : @Model.Nom @Model.Prenom</h2>
+
+<form method="post" action="/Personne/Modifier" class="card card-body bg-white mt-3" style="max-width: 800px">
+    <partial name="_ChampsPersonne" model="Model" />
+    <div>
+        <button class="btn btn-success">Enregistrer</button>
+        <a class="btn btn-link" href="/Personne/Fiche/@Model.Id">Annuler</a>
+    </div>
+</form>

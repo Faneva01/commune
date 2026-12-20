@@ -1,0 +1,25 @@
+@{
+    ViewData["Title"] = "Connexion";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h3 class="text-center text-success mb-4"><i class="bi bi-building"></i> Gestion de commune</h3>
+                <form method="post" action="/Login">
+                    <div class="mb-3">
+                        <label class="form-label">Identifiant</label>
+                        <input class="form-control" name="identifiant" value="@ViewBag.Identifiant" required autofocus />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Mot de passe</label>
+                        <input class="form-control" type="password" name="motDePasse" required />
+                    </div>
+                    <button class="btn btn-success w-100">Se connecter</button>
+                </form>
+                <p class="text-muted small mt-3 mb-0">Compte de test : admin / admin</p>
+            </div>
+        </div>
+    </div>
+</div>

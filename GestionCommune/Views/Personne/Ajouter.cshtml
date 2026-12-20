@@ -1,0 +1,41 @@
+@model Personne
+@{
+    ViewData["Title"] = "Nouvelle personne";
+    LogementLib[] listeLogement = ViewBag.ListeLogement;
+    string idLogementChoisi = ViewBag.IdLogement;
+}
+
+<h2>Nouvelle personne</h2>
+
+<form method="post" action="/Personne/Ajouter" class="card card-body bg-white mt-3" style="max-width: 800px">
+    <h5 class="text-success">Identité</h5>
+    <partial name="_ChampsPersonne" model="Model" />
+
+    <h5 class="text-success mt-2">Logement</h5>
+    <p class="text-muted small">Chaque personne doit avoir un logement dans la commune.</p>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Logement *</label>
+            <select class="form-select" name="idLogement" required>
+                <option value="">-- Choisir --</option>
+                @foreach (LogementLib l in listeLogement)
+                {
+                    <option value="@l.Id" selected="@(l.Id == idLogementChoisi)">@l.Lot (@l.NomFokontany)</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-3 mb-3">
+            <label class="form-label">Date d'entrée *</label>
+            <input class="form-control" type="date" name="dateEntree" value="@ViewBag.DateEntree" required />
+        </div>
+        <div class="col-md-3 mb-3">
+            <label class="form-label">Motif</label>
+            <input class="form-control" name="motif" value="@ViewBag.Motif" placeholder="Installation, naissance…" />
+        </div>
+    </div>
+
+    <div>
+        <button class="btn btn-success">Enregistrer</button>
+        <a class="btn btn-link" href="/Personne">Annuler</a>
+    </div>
+</form>

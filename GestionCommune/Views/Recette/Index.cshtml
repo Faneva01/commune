@@ -1,0 +1,64 @@
+@{
+    ViewData["Title"] = "Recettes";
+    StatRecette total = ViewBag.Total;
+}
+
+<h2>Recettes de la commune</h2>
+<p class="text-muted">Paiements d'actes du @ViewBag.Periode</p>
+
+<form class="row g-2 mb-4" method="get">
+    <div class="col-auto"><label class="col-form-label">Du</label></div>
+    <div class="col-auto"><input class="form-control" type="date" name="dateDebut" value="@ViewBag.DateDebut" /></div>
+    <div class="col-auto"><label class="col-form-label">au</label></div>
+    <div class="col-auto"><input class="form-control" type="date" name="dateFin" value="@ViewBag.DateFin" /></div>
+    <div class="col-auto"><button class="btn btn-outline-secondary">Afficher</button></div>
+</form>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <div class="card text-center"><div class="card-body">
+            <div class="chiffre text-success">@Utilitaire.FormaterSansVirgule(total.Montant) Ar</div>
+            Total encaissé
+        </div></div>
+    </div>
+    <div class="col-md-6">
+        <div class="card text-center"><div class="card-body">
+            <div class="chiffre text-secondary">@total.Nombre</div>
+            <a href="/DemandeActe?etat=11">Actes payés</a>
+        </div></div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card card-body bg-white">
+            <h5 class="text-success">Par jour</h5>
+            <partial name="_TableauStat" model="(StatRecette[])ViewBag.ParJour" />
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card card-body bg-white">
+            <h5 class="text-success">Par acte</h5>
+            <partial name="_TableauStat" model="(StatRecette[])ViewBag.ParActe" />
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card card-body bg-white">
+            <h5 class="text-success">Par fokontany</h5>
+            <partial name="_TableauStat" model="(StatRecette[])ViewBag.ParFokontany" />
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card card-body bg-white">
+            <h5 class="text-success">Par logement</h5>
+            <partial name="_TableauStat" model="(StatRecette[])ViewBag.ParLogement" />
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card card-body bg-white">
+            <h5 class="text-success">Par mode de paiement</h5>
+            <partial name="_TableauStat" model="(StatRecette[])ViewBag.ParMode" />
+        </div>
+    </div>
+</div>
+<p class="text-muted mt-3 small">Une recette est rattachée au logement du bénéficiaire au moment de la demande ; « Hors commune » si le bénéficiaire n'y habitait pas.</p>

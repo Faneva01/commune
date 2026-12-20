@@ -1,0 +1,61 @@
+@model Personne
+@{
+    ViewData["Title"] = "Déclaration de naissance";
+    PersonneLib[] vivantes = ViewBag.Vivantes;
+    string idPere = ViewBag.IdPere;
+    string idMere = ViewBag.IdMere;
+    string idDeclarant = ViewBag.IdDeclarant;
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<form method="post" action="/EtatCivil/Naissance" class="card card-body bg-white mt-3" style="max-width: 800px">
+    <h5 class="text-success">L'enfant</h5>
+    <partial name="/Views/Personne/_ChampsPersonne.cshtml" model="Model" />
+
+    <h5 class="text-success">Les parents</h5>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Père</label>
+            <select class="form-select" name="idPere">
+                <option value="">-- Non déclaré --</option>
+                @foreach (PersonneLib p in vivantes)
+                {
+                    if (p.Sexe == "M")
+                    {
+                        <option value="@p.Id" selected="@(p.Id == idPere)">@p.Nom @p.Prenom (@p.Id)</option>
+                    }
+                }
+            </select>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Mère</label>
+            <select class="form-select" name="idMere">
+                <option value="">-- Non déclarée --</option>
+                @foreach (PersonneLib p in vivantes)
+                {
+                    if (p.Sexe == "F")
+                    {
+                        <option value="@p.Id" selected="@(p.Id == idMere)">@p.Nom @p.Prenom (@p.Id)</option>
+                    }
+                }
+            </select>
+        </div>
+    </div>
+    <p class="text-muted small">Au moins un parent. L'enfant habite le logement de sa mère (ou de son père si la mère n'habite pas la commune).</p>
+
+    <div class="mb-3">
+        <label class="form-label">Déclarant (un parent ou un témoin) *</label>
+        <select class="form-select" name="idDeclarant" required>
+            <option value="">-- Choisir --</option>
+            @foreach (PersonneLib p in vivantes)
+            {
+                <option value="@p.Id" selected="@(p.Id == idDeclarant)">@p.Nom @p.Prenom (@p.Id)</option>
+            }
+        </select>
+    </div>
+    <div>
+        <button class="btn btn-success">Déclarer la naissance</button>
+        <a class="btn btn-link" href="/EtatCivil">Annuler</a>
+    </div>
+</form>

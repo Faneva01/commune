@@ -1,0 +1,234 @@
+@model PersonneLib
+@{
+    ViewData["Title"] = Model.NomComplet();
+    ResidenceLib[] historique = ViewBag.Historique;
+    LogementLib logement = ViewBag.Logement;
+    DemandeActeLib[] demandes = ViewBag.Demandes;
+    ProcheLib[] proches = ViewBag.Proches;
+    bool estMarie = false;
+    foreach (ProcheLib pr in proches)
+    {
+        if (pr.Relation == "Conjoint")
+        {
+            estMarie = true;
+        }
+    }
+    bool carteActive = Configuration.GetValue<bool>("Carte:Active");   // appsettings.json
+}
+
+@section Styles {
+    @if (carteActive)
+    {
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    }
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>
+        @Model.Nom @Model.Prenom
+        @if (Model.EstDecede())
+        {
+            <span class="badge bg-dark fs-6">Décédé(e) le @Utilitaire.FormatterDaty(Model.DateDeces)</span>
+        }
+        else if (Model.EstActif())
+        {
+            <span class="badge bg-success fs-6">Actif</span>
+        }
+        else
+        {
+            <span class="badge bg-secondary fs-6">Inactif</span>
+        }
+    </h2>
+    <div>
+        <a class="btn btn-outline-secondary" href="/Personne/Modifier/@Model.Id">Modifier</a>
+        @if (!Model.EstDecede())
+        {
+            <a class="btn btn-primary" href="/Personne/ChangerLogement/@Model.Id">
+                @(Model.EstActif() ? "Déménager" : "Réinstaller dans la commune")
+            </a>
+            <div class="btn-group">
+                <button class="btn btn-outline-primary dropdown-toggle" data-bs-toggle="dropdown">État civil</button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    @if (Model.EstActif() && !estMarie)
+                    {
+                        <li><a class="dropdown-item" href="/EtatCivil/Mariage?idEpoux1=@Model.Id">Mariage</a></li>
+                    }
+                    @if (Model.Sexe == "F")
+                    {
+                        <li><a class="dropdown-item" href="/EtatCivil/Naissance?idMere=@Model.Id">Déclarer une naissance (mère)</a></li>
+                    }
+                    else
+                    {
+                        <li><a class="dropdown-item" href="/EtatCivil/Naissance?idPere=@Model.Id">Déclarer une naissance (père)</a></li>
+                    }
+                    <li><a class="dropdown-item" href="/EtatCivil/Deces?idDefunt=@Model.Id">Déclarer le décès</a></li>
+                </ul>
+            </div>
+        }
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-5">
+        <div class="card card-body bg-white">
+            <h5 class="text-success">Identité</h5>
+            <table class="table table-sm">
+                <tr><th>ID</th><td>@Model.Id</td></tr>
+                <tr><th>Sexe</th><td>@(Model.Sexe == "M" ? "Masculin" : "Féminin")</td></tr>
+                <tr><th>Naissance</th><td>@Utilitaire.FormatterDaty(Model.DateNaissance) à @Model.LieuNaissance (@Model.Age() ans)</td></tr>
+                <tr><th>CIN</th><td>@Model.Cin</td></tr>
+                <tr><th>Téléphone</th><td>@Model.Telephone</td></tr>
+            </table>
+
+            <h5 class="text-success">Adresse</h5>
+            @if (Model.EstActif())
+            {
+                <table class="table table-sm mb-0">
+                    <tr><th>Logement</th><td><a href="/Logement/Fiche/@Model.IdLogement">@Model.Lot</a></td></tr>
+                    <tr><th>Fokontany</th><td>@Model.NomFokontany</td></tr>
+                    <tr><th>Adresse</th><td>@logement.Adresse</td></tr>
+                    <tr><th>Habite depuis</th><td>@Utilitaire.FormatterDaty(Model.DateEntree)</td></tr>
+                </table>
+            }
+            else
+            {
+                <p class="text-muted mb-0">N'habite plus dans la commune.</p>
+            }
+
+            <h5 class="text-success mt-3">Famille</h5>
+            @if (proches.Length == 0)
+            {
+                <p class="text-muted mb-0">Aucun lien enregistré.</p>
+            }
+            else
+            {
+                <table class="table table-sm mb-0">
+                    @foreach (ProcheLib pr in proches)
+                    {
+                        <tr>
+                            <th>@pr.Relation</th>
+                            <td>
+                                <a href="/Personne/Fiche/@pr.IdProche">@pr.Nom @pr.Prenom</a>
+                                @if (pr.DateDeces != null)
+                                {
+                                    <span class="badge bg-dark">décédé(e)</span>
+                                }
+                            </td>
+                            <td class="text-muted small">
+                                @if (pr.TypeLien == "CONJOINT")
+                                {
+                                    @("marié(e)s le " + Utilitaire.FormatterDaty(pr.DateDebut))
+                                    if (pr.DateFin != null)
+                                    {
+                                        @(", fin le " + Utilitaire.FormatterDaty(pr.DateFin))
+                                    }
+                                    if (pr.Relation == "Conjoint")
+                                    {
+                                        <a class="ms-1" href="/EtatCivil/Divorce?idLien=@pr.IdLien">divorce</a>
+                                    }
+                                }
+                                else
+                                {
+                                    @("né(e) le " + Utilitaire.FormatterDaty(pr.DateNaissance))
+                                }
+                            </td>
+                        </tr>
+                    }
+                </table>
+            }
+        </div>
+    </div>
+    @if (carteActive)
+    {
+    <div class="col-md-7">
+        @if (logement != null && logement.AUneLocalisation())
+        {
+            <div id="carte" class="carte"></div>
+        }
+        else
+        {
+            <div class="alert alert-secondary">Pas de localisation disponible.</div>
+        }
+    </div>
+    }
+</div>
+
+<h4 class="mt-4">Historique des logements</h4>
+<table class="table table-striped bg-white">
+    <thead><tr><th>Logement</th><th>Fokontany</th><th>Entrée</th><th>Sortie</th><th>Motif</th></tr></thead>
+    <tbody>
+        @foreach (ResidenceLib r in historique)
+        {
+            <tr>
+                <td><a href="/Logement/Fiche/@r.IdLogement">@r.Lot</a></td>
+                <td>@r.NomFokontany</td>
+                <td>@Utilitaire.FormatterDaty(r.DateEntree)</td>
+                <td>
+                    @if (r.EstActive())
+                    {
+                        <span class="badge bg-success">Actuel</span>
+                    }
+                    else
+                    {
+                        @Utilitaire.FormatterDaty(r.DateSortie)
+                    }
+                </td>
+                <td>@r.Motif</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div class="d-flex justify-content-between align-items-center mt-4 mb-2">
+    <h4 class="mb-0">Demandes d'actes</h4>
+    <a class="btn btn-sm btn-success" href="/DemandeActe/Ajouter?idPersonne=@Model.Id"><i class="bi bi-plus"></i> Nouvelle demande</a>
+</div>
+@if (demandes.Length == 0)
+{
+    <p class="text-muted">Aucune demande d'acte.</p>
+}
+else
+{
+    <table class="table table-striped bg-white">
+        <thead><tr><th>N°</th><th>Date</th><th>Acte</th><th>Rôle</th><th class="text-end">Montant</th><th>État</th></tr></thead>
+        <tbody>
+            @foreach (DemandeActeLib d in demandes)
+            {
+                <tr>
+                    <td><a href="/DemandeActe/Fiche/@d.Id">@d.Id</a></td>
+                    <td>@Utilitaire.FormatterDaty(d.DateDemande)</td>
+                    <td>@d.LibelleActe</td>
+                    <td>
+                        @if (d.IdBeneficiaire == Model.Id && d.IdDemandeur == Model.Id)
+                        {
+                            <span>Pour lui-même</span>
+                        }
+                        else if (d.IdBeneficiaire == Model.Id)
+                        {
+                            <span>Bénéficiaire (demandé par @d.NomDemandeur)</span>
+                        }
+                        else
+                        {
+                            <span>Demandeur (pour @d.NomBeneficiaire)</span>
+                        }
+                    </td>
+                    <td class="text-end">@Utilitaire.FormaterSansVirgule(d.Montant)</td>
+                    <td><partial name="_BadgeEtat" model="d" /></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@section Scripts {
+    @if (carteActive && logement != null && logement.AUneLocalisation())
+    {
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+        <script>
+            var position = [@logement.Latitude, @logement.Longitude];
+            var carte = L.map("carte").setView(position, 17);
+            L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "© OpenStreetMap" }).addTo(carte);
+            L.marker(position).addTo(carte).bindPopup("@logement.Lot").openPopup();
+        </script>
+    }
+}

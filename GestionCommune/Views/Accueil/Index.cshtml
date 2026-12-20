@@ -1,0 +1,54 @@
+@{
+    ViewData["Title"] = "Accueil";
+}
+
+<h2 class="mb-4">Tableau de bord</h2>
+
+<div class="row g-3">
+    <div class="col-md-3">
+        <div class="card text-center"><div class="card-body">
+            <div class="chiffre text-success">@ViewBag.NbFokontany</div>
+            <a href="/Fokontany">Fokontany</a>
+        </div></div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center"><div class="card-body">
+            <div class="chiffre text-success">@ViewBag.NbLogements</div>
+            <a href="/Logement">Logements</a>
+        </div></div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center"><div class="card-body">
+            <div class="chiffre text-success">@ViewBag.NbHabitants</div>
+            <a href="/Personne?actif=1">Habitants actuels</a>
+        </div></div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center"><div class="card-body">
+            <div class="chiffre text-secondary">@ViewBag.NbPersonnes</div>
+            <a href="/Personne">Personnes enregistrées</a>
+        </div></div>
+    </div>
+</div>
+
+<h4 class="mt-4 mb-3">Recettes</h4>
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card text-center"><div class="card-body">
+            <div class="chiffre text-success">@Utilitaire.FormaterSansVirgule(ViewBag.RecetteJour) Ar</div>
+            Encaissé aujourd'hui
+        </div></div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center"><div class="card-body">
+            <div class="chiffre text-success">@Utilitaire.FormaterSansVirgule(ViewBag.RecetteMois) Ar</div>
+            <a href="/Recette">Encaissé ce mois</a>
+        </div></div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center"><div class="card-body">
+            <div class="chiffre text-warning">@ViewBag.NbAPayer</div>
+            <a href="/DemandeActe?etat=1">Demandes à payer</a>
+        </div></div>
+    </div>
+</div>

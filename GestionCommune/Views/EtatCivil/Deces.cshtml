@@ -1,0 +1,40 @@
+@{
+    ViewData["Title"] = "Déclaration de décès";
+    PersonneLib[] vivantes = ViewBag.Vivantes;
+    string idDefunt = ViewBag.IdDefunt;
+    string idDeclarant = ViewBag.IdDeclarant;
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<form method="post" action="/EtatCivil/Deces" class="card card-body bg-white mt-3" style="max-width: 600px">
+    <div class="mb-3">
+        <label class="form-label">Défunt *</label>
+        <select class="form-select" name="idDefunt" required>
+            <option value="">-- Choisir --</option>
+            @foreach (PersonneLib p in vivantes)
+            {
+                <option value="@p.Id" selected="@(p.Id == idDefunt)">@p.Nom @p.Prenom (@p.Id) @(p.EstActif() ? "- " + p.Lot : "")</option>
+            }
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Date du décès *</label>
+        <input class="form-control" type="date" name="dateDeces" value="@ViewBag.DateDeces" required />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Déclarant *</label>
+        <select class="form-select" name="idDeclarant" required>
+            <option value="">-- Choisir --</option>
+            @foreach (PersonneLib p in vivantes)
+            {
+                <option value="@p.Id" selected="@(p.Id == idDeclarant)">@p.Nom @p.Prenom (@p.Id)</option>
+            }
+        </select>
+    </div>
+    <p class="text-muted small">Conséquences : la personne quitte son logement à cette date, et son conjoint devient veuf ou veuve.</p>
+    <div>
+        <button class="btn btn-dark" onclick="return confirm('Confirmer la déclaration de décès ?');">Déclarer le décès</button>
+        <a class="btn btn-link" href="/EtatCivil">Annuler</a>
+    </div>
+</form>

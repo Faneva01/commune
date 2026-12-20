@@ -1,0 +1,29 @@
+@model Fokontany
+@{
+    // le même formulaire sert pour l'ajout (pas d'ID) et la modification (ID connu)
+    bool estModification = Model.Id != null && Model.Id != "";
+    ViewData["Title"] = estModification ? "Modifier un fokontany" : "Nouveau fokontany";
+    string action = estModification ? "/Fokontany/Modifier" : "/Fokontany/Ajouter";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<form method="post" action="@action" class="card card-body bg-white mt-3" style="max-width: 600px">
+    <input type="hidden" name="Id" value="@Model.Id" />
+    <div class="mb-3">
+        <label class="form-label">Nom *</label>
+        <input class="form-control" name="Nom" value="@Model.Nom" required />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Code</label>
+        <input class="form-control" name="Code" value="@Model.Code" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Chef fokontany</label>
+        <input class="form-control" name="Chef" value="@Model.Chef" />
+    </div>
+    <div>
+        <button class="btn btn-success">Enregistrer</button>
+        <a class="btn btn-link" href="/Fokontany">Annuler</a>
+    </div>
+</form>

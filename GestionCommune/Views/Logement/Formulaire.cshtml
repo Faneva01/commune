@@ -1,0 +1,93 @@
+@model Logement
+@{
+    bool estModification = Model.Id != null && Model.Id != "";
+    ViewData["Title"] = estModification ? "Modifier le logement" : "Nouveau logement";
+    string action = estModification ? "/Logement/Modifier" : "/Logement/Ajouter";
+    Fokontany[] listeFokontany = ViewBag.ListeFokontany;
+    bool carteActive = Configuration.GetValue<bool>("Carte:Active");   // appsettings.json
+}
+
+@section Styles {
+    @if (carteActive)
+    {
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    }
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<form method="post" action="@action" class="card card-body bg-white mt-3">
+    <input type="hidden" name="Id" value="@Model.Id" />
+    <div class="row">
+        <div class="col-md-5">
+            <div class="mb-3">
+                <label class="form-label">LOT *</label>
+                <input class="form-control" name="Lot" value="@Model.Lot" required placeholder="ex : LOT II A 12" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Fokontany *</label>
+                <select class="form-select" name="IdFokontany" required>
+                    <option value="">-- Choisir --</option>
+                    @foreach (Fokontany f in listeFokontany)
+                    {
+                        <option value="@f.Id" selected="@(f.Id == Model.IdFokontany)">@f.Nom</option>
+                    }
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Adresse</label>
+                <input class="form-control" name="Adresse" value="@Model.Adresse" />
+            </div>
+            <div class="row mb-3">
+                <div class="col">
+                    <label class="form-label">Latitude</label>
+                    <input class="form-control" id="latitude" name="Latitude" value="@Model.Latitude" />
+                </div>
+                <div class="col">
+                    <label class="form-label">Longitude</label>
+                    <input class="form-control" id="longitude" name="Longitude" value="@Model.Longitude" />
+                </div>
+            </div>
+            <button class="btn btn-success">Enregistrer</button>
+            <a class="btn btn-link" href="/Logement">Annuler</a>
+        </div>
+        @if (carteActive)
+        {
+            <div class="col-md-7">
+                <p class="text-muted small mb-1">Cliquez sur la carte pour placer le logement.</p>
+                <div id="carte" class="carte"></div>
+            </div>
+        }
+    </div>
+</form>
+
+@section Scripts {
+    @if (carteActive)
+    {
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // carte centrée sur Antananarivo, ou sur le logement s'il a déjà une position
+        var lat = parseFloat(document.getElementById("latitude").value) || -18.9100;
+        var lng = parseFloat(document.getElementById("longitude").value) || 47.5260;
+        var carte = L.map("carte").setView([lat, lng], 15);
+        L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            attribution: "© OpenStreetMap"
+        }).addTo(carte);
+
+        var marqueur = null;
+        if (document.getElementById("latitude").value != "") {
+            marqueur = L.marker([lat, lng]).addTo(carte);
+        }
+
+        carte.on("click", function (e) {
+            document.getElementById("latitude").value = e.latlng.lat.toFixed(6);
+            document.getElementById("longitude").value = e.latlng.lng.toFixed(6);
+            if (marqueur == null) {
+                marqueur = L.marker(e.latlng).addTo(carte);
+            } else {
+                marqueur.setLatLng(e.latlng);
+            }
+        });
+    </script>
+    }
+}

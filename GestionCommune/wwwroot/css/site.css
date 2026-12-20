@@ -1,0 +1,17 @@
+body {
+    background-color: #f5f7f6;
+}
+
+.carte {
+    height: 320px;
+    border-radius: 6px;
+}
+
+.table td, .table th {
+    vertical-align: middle;
+}
+
+.chiffre {
+    font-size: 2.2rem;
+    font-weight: bold;
+}

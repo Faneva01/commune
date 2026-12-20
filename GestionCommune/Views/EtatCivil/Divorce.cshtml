@@ -1,0 +1,60 @@
+@{
+    ViewData["Title"] = "Divorce";
+    ProcheLib[] mariages = ViewBag.Mariages;
+    PersonneLib[] vivantes = ViewBag.Vivantes;
+    string idLien = ViewBag.IdLien;
+    string idDemandeur = ViewBag.IdDemandeur;
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<form method="post" action="/EtatCivil/Divorce" class="card card-body bg-white mt-3" style="max-width: 600px">
+    <div class="mb-3">
+        <label class="form-label">Couple *</label>
+        <select class="form-select" name="idLien" required>
+            <option value="">-- Choisir --</option>
+            @foreach (ProcheLib m in mariages)
+            {
+                @* m = le mariage vu depuis l'époux 1 : IdPersonne = époux 1, Nom/Prenom = époux 2 *@
+                <option value="@m.IdLien" selected="@(m.IdLien == idLien)">
+                    @NomPersonne(vivantes, m.IdPersonne) &amp; @m.Nom @m.Prenom (mariés le @Utilitaire.FormatterDaty(m.DateDebut))
+                </option>
+            }
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Date du divorce *</label>
+        <input class="form-control" type="date" name="dateDivorce" value="@ViewBag.DateDivorce" required />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Demandé par</label>
+        <select class="form-select" name="idDemandeur">
+            <option value="">-- Le premier époux --</option>
+            @foreach (PersonneLib p in vivantes)
+            {
+                <option value="@p.Id" selected="@(p.Id == idDemandeur)">@p.Nom @p.Prenom (@p.Id)</option>
+            }
+        </select>
+        <div class="form-text">Doit être l'un des deux époux.</div>
+    </div>
+    <p class="text-muted small">Les adresses ne changent pas : si l'un des deux quitte le logement, utilisez « Déménager » sur sa fiche.</p>
+    <div>
+        <button class="btn btn-secondary">Enregistrer le divorce</button>
+        <a class="btn btn-link" href="/EtatCivil">Annuler</a>
+    </div>
+</form>
+
+@functions {
+    // nom d'une personne à partir de son id (dans la liste déjà chargée)
+    string NomPersonne(PersonneLib[] liste, string id)
+    {
+        foreach (PersonneLib p in liste)
+        {
+            if (p.Id == id)
+            {
+                return p.Nom + " " + p.Prenom;
+            }
+        }
+        return id;
+    }
+}

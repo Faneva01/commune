@@ -1,0 +1,14 @@
+@model DemandeActeLib
+@* Badge de couleur selon l'état de la demande : 1 = à payer, 11 = payée, 0 = annulée *@
+@if (Model.Etat == 11)
+{
+    <span class="badge bg-success">Payée</span>
+}
+else if (Model.Etat == 0)
+{
+    <span class="badge bg-secondary">Annulée</span>
+}
+else
+{
+    <span class="badge bg-warning text-dark">À payer</span>
+}

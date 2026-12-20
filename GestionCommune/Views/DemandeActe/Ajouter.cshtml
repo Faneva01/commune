@@ -1,0 +1,64 @@
+@model DemandeActe
+@{
+    ViewData["Title"] = "Nouvelle demande d'acte";
+    TypeActe[] listeTypeActe = ViewBag.ListeTypeActe;
+    PersonneLib[] listePersonne = ViewBag.ListePersonne;
+    string dateDemande = Model.DateDemande == null ? "" : Model.DateDemande.Value.ToString("yyyy-MM-dd");
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<div class="alert alert-info" style="max-width: 700px">
+    Naissance, décès, mariage et divorce : utilisez <a href="/EtatCivil">État civil</a>.
+    Changement de résidence : bouton « Déménager » sur la fiche de la personne.
+</div>
+
+<form method="post" action="/DemandeActe/Ajouter" class="card card-body bg-white mt-3" style="max-width: 700px">
+    <div class="mb-3">
+        <label class="form-label">Acte demandé *</label>
+        <select class="form-select" name="IdTypeActe" required>
+            <option value="">-- Choisir --</option>
+            @foreach (TypeActe t in listeTypeActe)
+            {
+                <option value="@t.Id" selected="@(t.Id == Model.IdTypeActe)">@t.Libelle — @Utilitaire.FormaterSansVirgule(t.Prix) Ar</option>
+            }
+        </select>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Demandeur *</label>
+            <select class="form-select" name="IdDemandeur" required>
+                <option value="">-- Choisir --</option>
+                @foreach (PersonneLib p in listePersonne)
+                {
+                    <option value="@p.Id" selected="@(p.Id == Model.IdDemandeur)">@p.Nom @p.Prenom (@p.Id)</option>
+                }
+            </select>
+            <div class="form-text">La personne qui vient au guichet.</div>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Bénéficiaire *</label>
+            <select class="form-select" name="IdBeneficiaire" required>
+                <option value="">-- Choisir --</option>
+                @foreach (PersonneLib p in listePersonne)
+                {
+                    <option value="@p.Id" selected="@(p.Id == Model.IdBeneficiaire)">@p.Nom @p.Prenom (@p.Id)</option>
+                }
+            </select>
+            <div class="form-text">La personne concernée par l'acte.</div>
+        </div>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Date de la demande *</label>
+        <input class="form-control" type="date" name="DateDemande" value="@dateDemande" required />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Remarque</label>
+        <textarea class="form-control" name="Remarque" rows="2">@Model.Remarque</textarea>
+    </div>
+    <p class="text-muted small">Le montant est le prix actuel de l'acte. Le logement retenu pour les statistiques est celui du bénéficiaire.</p>
+    <div>
+        <button class="btn btn-success">Enregistrer la demande</button>
+        <a class="btn btn-link" href="/DemandeActe">Annuler</a>
+    </div>
+</form>
